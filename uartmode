@@ -144,6 +144,19 @@ elif [ "$1" == "6" ]; then
 			) &
 		fi
 	fi
+elif [ "$1" == "7" ]; then
+	if [ ! -f /tmp/uartmode7 ]; then
+		kill_all
+		echo "$$" >/tmp/uartmode7
+		if [ -x /media/fat/ngage-bt ]; then
+			(
+				while [ "$(cat /tmp/uartmode7 2>/dev/null)" = "$$" ]
+				do
+					taskset 1 /media/fat/ngage-bt > /tmp/ngage-bt.log 2>&1 || sleep 1
+				done
+			) &
+		fi
+	fi
 else
 	if [ -f /tmp/uartmode* ]; then
 		kill_all
